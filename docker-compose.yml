@@ -1,0 +1,23 @@
+services:
+  price-api:
+    build: .
+    container_name: balsons-price-api
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./price_api.py:/app/price_api.py
+    networks:
+      - balsons-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  balsons-network:
+    driver: bridge

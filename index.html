@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BALSONS – B A L S O N S  Tool Searcher Pro</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+    SIDEBAR
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Brand Section -->
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">BALSONS
+</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active">
+                    <a href="#" data-section="dashboard">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="tools">
+                        <i class="fas fa-tools"></i>
+                        <span>All Tools</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="suppliers">
+                        <i class="fas fa-store"></i>
+                        <span>Suppliers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                <i class="fas fa-moon"></i>
+                <span>Dark Mode</span>
+            </button>
+            <div class="sidebar-version">v3.0 · Enterprise</div>
+        </div>
+    </aside>
+
+    <!-- ============================================================
+    MAIN CONTENT
+    ============================================================ -->
+    <main class="main-content" id="mainContent">
+
+        <!-- ============================================================
+        HEADER
+        ============================================================ -->
+        <header class="content-header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-title">
+                    <h1>B A L S O N S - Tool Searcher</h1>
+                    <span><i class="fas fa-map-marker-alt"></i> 11 Indian Suppliers · Real-time Prices</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-status">
+                    <span class="status-dot online" id="apiStatus"></span>
+                    <span id="apiStatusText">API Online</span>
+                </div>
+                <button class="btn-primary" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i> Fetch Prices
+                </button>
+            </div>
+        </header>
+
+        <!-- ============================================================
+        KPI DASHBOARD – Glassmorphism Cards
+        ============================================================ -->
+        <section class="kpi-grid">
+            <div class="kpi-card glass">
+                <div class="kpi-icon"><i class="fas fa-tools"></i></div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Total Tools</span>
+                    <span class="kpi-value" id="totalItems">0</span>
+                </div>
+            </div>
+            <div class="kpi-card glass">
+                <div class="kpi-icon"><i class="fas fa-tags"></i></div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Categories</span>
+                    <span class="kpi-value" id="totalCategories">0</span>
+                </div>
+            </div>
+            <div class="kpi-card glass">
+                <div class="kpi-icon"><i class="fas fa-boxes"></i></div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Total Quantity</span>
+                    <span class="kpi-value" id="totalQty">0</span>
+                </div>
+            </div>
+            <div class="kpi-card glass">
+                <div class="kpi-icon"><i class="fas fa-store-alt"></i></div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Suppliers</span>
+                    <span class="kpi-value" id="totalSuppliers">5</span>
+                </div>
+            </div>
+            <div class="kpi-card glass">
+                <div class="kpi-icon"><i class="fas fa-rupee-sign"></i></div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Avg. Price</span>
+                    <span class="kpi-value" id="avgPrice">-</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FILTER BAR – Glassmorphism
+        ============================================================ -->
+        <div class="filter-bar glass">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search tools, specifications, categories..." />
+            </div>
+            <div class="category-wrap">
+                <select id="categoryFilter">
+                    <option value="all">📂 All Categories</option>
+                </select>
+            </div>
+            <button class="btn-secondary" id="clearFilters">
+                <i class="fas fa-undo-alt"></i> Reset
+            </button>
+            <div class="result-count" id="resultCount">Showing 0 tools</div>
+        </div>
+<!-- ============================================================
+CONTENT SECTIONS (Hidden by default)
+============================================================ -->
+<div id="contentSections">
+
+    <!-- Dashboard Section (Default visible) -->
+    <div id="section-dashboard" class="content-section active">
+        <!-- Filter Bar -->
+        <div class="filter-bar glass">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search tools, specifications, categories..." />
+            </div>
+            <div class="category-wrap">
+                <select id="categoryFilter">
+                    <option value="all">📂 All Categories</option>
+                </select>
+            </div>
+            <button class="btn-secondary" id="clearFilters">
+                <i class="fas fa-undo-alt"></i> Reset
+            </button>
+            <div class="result-count" id="resultCount">Showing 0 tools</div>
+        </div>
+
+        <!-- Tool Grid -->
+        <div class="tool-grid" id="toolGrid"></div>
+    </div>
+
+    <!-- Vendors Section -->
+    <div id="section-vendors" class="content-section">
+        <h2 style="font-size:22px;font-weight:700;margin-bottom:16px;color:var(--text-primary);">
+            <i class="fas fa-store" style="color:var(--brand-accent);"></i> Our Suppliers
+        </h2>
+        <p style="color:var(--text-secondary);margin-bottom:20px;">
+            Click any supplier to search for tools on their platform.
+        </p>
+        <div class="vendor-grid" id="vendorGrid">
+            <!-- Rendered by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Analytics Section -->
+    <div id="section-analytics" class="content-section">
+        <h2 style="font-size:22px;font-weight:700;margin-bottom:16px;color:var(--text-primary);">
+            <i class="fas fa-chart-line" style="color:var(--brand-accent);"></i> Analytics
+        </h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+            <div class="glass" style="padding:20px;border-radius:16px;text-align:center;">
+                <div style="font-size:36px;font-weight:900;color:var(--brand-accent);" id="analyticsTotalTools">0</div>
+                <div style="color:var(--text-secondary);font-weight:600;">Total Tools</div>
+            </div>
+            <div class="glass" style="padding:20px;border-radius:16px;text-align:center;">
+                <div style="font-size:36px;font-weight:900;color:var(--brand-accent);" id="analyticsCategories">0</div>
+                <div style="color:var(--text-secondary);font-weight:600;">Categories</div>
+            </div>
+            <div class="glass" style="padding:20px;border-radius:16px;text-align:center;">
+                <div style="font-size:36px;font-weight:900;color:var(--brand-accent);" id="analyticsSuppliers">0</div>
+                <div style="color:var(--text-secondary);font-weight:600;">Suppliers</div>
+            </div>
+            <div class="glass" style="padding:20px;border-radius:16px;text-align:center;">
+                <div style="font-size:36px;font-weight:900;color:var(--brand-accent);" id="analyticsAvgPrice">₹0</div>
+                <div style="color:var(--text-secondary);font-weight:600;">Avg. Price</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Section -->
+    <div id="section-settings" class="content-section">
+        <h2 style="font-size:22px;font-weight:700;margin-bottom:16px;color:var(--text-primary);">
+            <i class="fas fa-cog" style="color:var(--brand-accent);"></i> Settings
+        </h2>
+        <div class="glass" style="padding:24px;border-radius:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                <div>
+                    <strong style="display:block;color:var(--text-primary);">Dark Mode</strong>
+                    <span style="font-size:13px;color:var(--text-secondary);">Toggle between light and dark themes</span>
+                </div>
+                <button class="theme-toggle" id="settingsThemeToggle" style="background:var(--bg-glass);color:var(--text-primary);border:1px solid var(--border-color);padding:8px 20px;border-radius:40px;cursor:pointer;font-weight:600;font-family:'Inter',sans-serif;">
+                    <i class="fas fa-moon"></i> Toggle
+                </button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;">
+                <div>
+                    <strong style="display:block;color:var(--text-primary);">API Status</strong>
+                    <span style="font-size:13px;color:var(--text-secondary);">Check if the price API is running</span>
+                </div>
+                <span id="settingsApiStatus" style="padding:6px 16px;border-radius:40px;font-weight:600;background:#22c55e;color:#fff;">Online</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+        <!-- ============================================================
+        TOOL GRID
+        ============================================================ -->
+        <div class="tool-grid" id="toolGrid"></div>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <footer class="content-footer">
+            <div class="footer-content">
+                <p>
+                    <i class="fas fa-database"></i> 
+                    Data sourced from <strong>Moglix</strong>, <strong>Industrybuying</strong>, 
+                    <strong>L&T-SuFin</strong>, <strong>Amazon.in</strong>, <strong>Flipkart</strong>
+                </p>
+                <p class="footer-brand">
+                    © 2026 <strong>BALSONS</strong> · All rights reserved · 
+                    <span id="currentYear"></span>
+                </p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script src="script.js"></script>
+
+</body>
+</html>
